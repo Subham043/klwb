@@ -46,7 +46,7 @@ const notificationContent = {
       <div className={classes.notificationItem}>
         <p>
           Press Note{" "}
-          <a href="/press-note3.pdf" download={true}>
+          <a href="/press-note4.pdf" download={true}>
             CLICK HERE
           </a>
         </p>
@@ -108,7 +108,7 @@ const notificationContent = {
       <div className={classes.notificationItem}>
         <p>
           Press Note{" "}
-          <a href="/press-note3.pdf" download={true}>
+          <a href="/press-note4.pdf" download={true}>
             ಕ್ಲಿಕ್ ಮಾಡಿ
           </a>
         </p>
