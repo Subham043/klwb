@@ -32,6 +32,7 @@ export default function CastInfo({
   cast_certificate,
 }: PropType) {
   const is_scst = watch("is_scst");
+  const category = watch("category");
 
   return (
     <div className="mb-1">
@@ -53,12 +54,18 @@ export default function CastInfo({
       >
         <Grid fluid>
           <Row gutter={30}>
-            <Col className="pb-1" md={12} sm={24} xs={24}>
+            <Col
+              className="pb-1"
+              md={is_scst === "1" && category === "sc" ? 8 : 12}
+              sm={24}
+              xs={24}
+            >
               <SelectInput
                 name="is_scst"
                 label="Scheduled Castes / Scheduled Tribes?"
                 resetHandler={() => {
                   setValue("category", "");
+                  setValue("sc_category", undefined);
                 }}
                 data={[
                   { label: "Yes", value: "1" },
@@ -68,7 +75,12 @@ export default function CastInfo({
                 error={errors.is_scst?.message}
               />
             </Col>
-            <Col className="pb-1" md={12} sm={24} xs={24}>
+            <Col
+              className="pb-1"
+              md={is_scst === "1" && category === "sc" ? 8 : 12}
+              sm={24}
+              xs={24}
+            >
               {is_scst === "1" && (
                 <SelectInput
                   name="category"
@@ -79,6 +91,9 @@ export default function CastInfo({
                   ]}
                   control={control}
                   error={errors.category?.message}
+                  resetHandler={() => {
+                    setValue("sc_category", undefined);
+                  }}
                 />
               )}
               {is_scst === "0" && (
@@ -94,6 +109,21 @@ export default function CastInfo({
                 />
               )}
             </Col>
+            {is_scst === "1" && category === "sc" && (
+              <Col className="pb-1" md={8} sm={24} xs={24}>
+                <SelectInput
+                  name="sc_category"
+                  label="SC Category"
+                  data={[
+                    { label: "SC-Pravarga-A", value: "SC-Pravarga-A" },
+                    { label: "SC-Pravarga-B", value: "SC-Pravarga-B" },
+                    { label: "SC-Pravarga-C", value: "SC-Pravarga-C" },
+                  ]}
+                  control={control}
+                  error={errors.sc_category?.message}
+                />
+              </Col>
+            )}
           </Row>
           {is_scst === "1" && (
             <Row gutter={30}>

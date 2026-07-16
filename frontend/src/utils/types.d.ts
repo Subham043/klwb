@@ -362,6 +362,7 @@ export type StudentApplicationBasicDetailType = {
   parent_phone: number;
   is_scst: string;
   category: string;
+  sc_category?: string;
   cast_no?: string;
   gender: string;
   not_applicable?: string;

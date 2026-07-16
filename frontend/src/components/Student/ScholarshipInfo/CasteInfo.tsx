@@ -39,18 +39,25 @@ function CasteInfo({ data }: Props) {
                 value={data?.basic_detail.category}
               />
             </Col>
-            {data?.basic_detail.is_scst.toString() === "true" && (
+            {data?.basic_detail.is_scst.toString() === "true" &&
+              data?.basic_detail.category === "sc" && (
+                <Col className="pb-1" md={8} sm={24} xs={24}>
+                  <DetailInfo
+                    title="SC Category"
+                    value={data?.basic_detail.sc_category}
+                  />
+                </Col>
+              )}
+          </Row>
+          {data?.basic_detail.is_scst.toString() === "true" && (
+            <Row gutter={30}>
               <Col className="pb-1" md={8} sm={24} xs={24}>
                 <DetailInfo
                   title="Caste Certificate Number"
                   value={data?.basic_detail.cast_no}
                 />
               </Col>
-            )}
-          </Row>
-          {data?.basic_detail.cast_certificate &&
-            data?.basic_detail.is_scst.toString() === "true" && (
-              <Row gutter={30}>
+              {data?.basic_detail.cast_certificate && (
                 <Col className="pb-1" md={8} sm={24} xs={24}>
                   <DetailInfo
                     title="Caste Certificate"
@@ -62,8 +69,9 @@ function CasteInfo({ data }: Props) {
                     }
                   />
                 </Col>
-              </Row>
-            )}
+              )}
+            </Row>
+          )}
         </Grid>
       </ModalCardContainer>
     </div>

@@ -12,6 +12,7 @@ export type ScholarshipFormSchemaType = {
 	cast_no?: string;
 	cast_certificate?: FileType[] | undefined;
 	category: string;
+	sc_category?: string;
 	ins_pin: string;
 	ins_district_id: number;
 	ins_district: { value: number; label: string };
@@ -94,89 +95,94 @@ export const scholarshipFormSchema: yup.ObjectSchema<ScholarshipFormSchemaType> 
 				otherwise: (schema) => schema.notRequired(),
 			}),
 		category: yup.string().typeError("Cast Category must contain characters only").required("Cast Category is required"),
+		sc_category: yup.string().typeError("SC Category must contain characters only").max(250).when("category", {
+			is: (value: string) => value === "sc",
+			then: (schema) => schema.required("SC Category is required"),
+			otherwise: (schema) => schema.notRequired(),
+		}),
 		ins_pin: yup.string().typeError("Pincode must contain characters only").required("Pincode is required"),
 		ins_district_id: yup.number().typeError("District must contain numbers only").required("District is required").test("notZero", "District is required", (value) => !(value === 0)),
 		ins_district: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("District must contain numbers only")
-												.required("District is required")
-												.test("notZero", "District is required", (value) => !(value === 0)),
-										label: yup
-												.string()
-												.typeError("District must contain characters only")
-												.required("District is required"),
-								})
-								.required("District is required"),
+			.object({
+				value: yup
+					.number()
+					.typeError("District must contain numbers only")
+					.required("District is required")
+					.test("notZero", "District is required", (value) => !(value === 0)),
+				label: yup
+					.string()
+					.typeError("District must contain characters only")
+					.required("District is required"),
+			})
+			.required("District is required"),
 		ins_taluq_id: yup.number().typeError("Taluq must contain numbers only").required("Taluq is required").test("notZero", "Taluq is required", (value) => !(value === 0)),
 		ins_taluq: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("Taluq must contain numbers only")
-												.required("Taluq is required")
-												.test("notZero", "Taluq is required", (value) => !(value === 0)),
-										label: yup
-												.string()
-												.typeError("Taluq must contain characters only")
-												.required("Taluq is required"),
-								})
-								.required("Taluq is required"),
+			.object({
+				value: yup
+					.number()
+					.typeError("Taluq must contain numbers only")
+					.required("Taluq is required")
+					.test("notZero", "Taluq is required", (value) => !(value === 0)),
+				label: yup
+					.string()
+					.typeError("Taluq must contain characters only")
+					.required("Taluq is required"),
+			})
+			.required("Taluq is required"),
 		school_id: yup.number().typeError("Present institution must contain numbers only").required("Present institution is required").test("notZero", "Present institution is required", (value) => !(value === 0)),
 		school: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("Present institution must contain numbers only")
-												.required("Present institution is required")
-												.test("notZero", "Present institution is required", (value) => !(value === 0)),
-										label: yup
-												.string()
-												.typeError("Present institution must contain characters only")
-												.required("Present institution is required"),
-								})
-								.required("Present institution is required"),
+			.object({
+				value: yup
+					.number()
+					.typeError("Present institution must contain numbers only")
+					.required("Present institution is required")
+					.test("notZero", "Present institution is required", (value) => !(value === 0)),
+				label: yup
+					.string()
+					.typeError("Present institution must contain characters only")
+					.required("Present institution is required"),
+			})
+			.required("Present institution is required"),
 		graduation_id: yup.number().typeError("Graduation must contain numbers only").required("Graduation is required").test("notZero", "Graduation is required", (value) => !(value === 0)),
 		graduation: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("Graduation must contain numbers only")
-												.required("Graduation is required")
-												.test("notZero", "Graduation is required", (value) => !(value === 0)),
-										label: yup
-												.string()
-												.typeError("Graduation must contain characters only")
-												.required("Graduation is required"),
-								})
-								.required("Graduation is required"),
+			.object({
+				value: yup
+					.number()
+					.typeError("Graduation must contain numbers only")
+					.required("Graduation is required")
+					.test("notZero", "Graduation is required", (value) => !(value === 0)),
+				label: yup
+					.string()
+					.typeError("Graduation must contain characters only")
+					.required("Graduation is required"),
+			})
+			.required("Graduation is required"),
 		course_id: yup.number().typeError("Course must contain numbers only").optional(),
 		course: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("Course must contain numbers only")
-												.optional(),
-										label: yup
-												.string()
-												.typeError("Course must contain characters only")
-												.optional(),
-								})
-								.optional(),
+			.object({
+				value: yup
+					.number()
+					.typeError("Course must contain numbers only")
+					.optional(),
+				label: yup
+					.string()
+					.typeError("Course must contain characters only")
+					.optional(),
+			})
+			.optional(),
 		class_id: yup.number().typeError("Class must contain numbers only").optional(),
 		class: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("Class must contain numbers only")
-												.optional(),
-										label: yup
-												.string()
-												.typeError("Class must contain characters only")
-												.optional(),
-								})
-								.optional(),
+			.object({
+				value: yup
+					.number()
+					.typeError("Class must contain numbers only")
+					.optional(),
+				label: yup
+					.string()
+					.typeError("Class must contain characters only")
+					.optional(),
+			})
+			.optional(),
 		prv_class: yup.string().typeError("Previous Class must contain characters only").max(250).required("Previous Class is required"),
 		prv_marks: yup.number().typeError("Previous Marks must contain numbers only").positive().when("is_scst", {
 			is: "1",
@@ -251,46 +257,46 @@ export const scholarshipFormSchema: yup.ObjectSchema<ScholarshipFormSchemaType> 
 		pincode: yup.string().typeError("Pincode must contain characters only").required("Pincode is required"),
 		district_id: yup.number().typeError("District must contain numbers only").required("District is required").test("notZero", "District is required", (value) => !(value === 0)),
 		district: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("District must contain numbers only")
-												.required("District is required")
-												.test("notZero", "District is required", (value) => !(value === 0)),
-										label: yup
-												.string()
-												.typeError("District must contain characters only")
-												.required("District is required"),
-								})
-								.required("District is required"),
+			.object({
+				value: yup
+					.number()
+					.typeError("District must contain numbers only")
+					.required("District is required")
+					.test("notZero", "District is required", (value) => !(value === 0)),
+				label: yup
+					.string()
+					.typeError("District must contain characters only")
+					.required("District is required"),
+			})
+			.required("District is required"),
 		taluq_id: yup.number().typeError("Taluq must contain numbers only").required("Taluq is required").test("notZero", "Taluq is required", (value) => !(value === 0)),
 		taluq: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("Taluq must contain numbers only")
-												.required("Taluq is required")
-												.test("notZero", "Taluq is required", (value) => !(value === 0)),
-										label: yup
-												.string()
-												.typeError("Taluq must contain characters only")
-												.required("Taluq is required"),
-								})
-								.required("Taluq is required"),
+			.object({
+				value: yup
+					.number()
+					.typeError("Taluq must contain numbers only")
+					.required("Taluq is required")
+					.test("notZero", "Taluq is required", (value) => !(value === 0)),
+				label: yup
+					.string()
+					.typeError("Taluq must contain characters only")
+					.required("Taluq is required"),
+			})
+			.required("Taluq is required"),
 		company_id: yup.number().typeError("Parent Industry name must contain numbers only").required("Parent Industry name is required").test("notZero", "Parent Industry name is required", (value) => !(value === 0)),
 		company: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("Parent Industry must contain numbers only")
-												.required("Parent Industry is required")
-												.test("notZero", "Parent Industry is required", (value) => !(value === 0)),
-										label: yup
-												.string()
-												.typeError("Parent Industry must contain characters only")
-												.required("Parent Industry is required"),
-								})
-								.required("Parent Industry is required"),
+			.object({
+				value: yup
+					.number()
+					.typeError("Parent Industry must contain numbers only")
+					.required("Parent Industry is required")
+					.test("notZero", "Parent Industry is required", (value) => !(value === 0)),
+				label: yup
+					.string()
+					.typeError("Parent Industry must contain characters only")
+					.required("Parent Industry is required"),
+			})
+			.required("Parent Industry is required"),
 		salaryslip: yup
 			.mixed<FileType[]>()
 			.test("fileRequired", "Salary Slip is required", (value) => {
@@ -384,81 +390,82 @@ export const scholarshipFormSchema: yup.ObjectSchema<ScholarshipFormSchemaType> 
 					if (value === undefined || value.length === 0) return false;
 					return true;
 				})
-				.test("fileFormat", "Please select a valid death certificate", (value) => {
-					if (value === undefined || value.length === 0) {
-						return false;
-					} else {
-						return ["application/pdf"].includes(
-							value[value.length - 1].blobFile!.type
-						);
-					}
-				})
-				.transform((value) => (((value !== undefined && value.length > 0) && (value[value.length - 1].blobFile instanceof File)) ? value : undefined))
-				.required("Death Certificate is required"),
+					.test("fileFormat", "Please select a valid death certificate", (value) => {
+						if (value === undefined || value.length === 0) {
+							return false;
+						} else {
+							return ["application/pdf"].includes(
+								value[value.length - 1].blobFile!.type
+							);
+						}
+					})
+					.transform((value) => (((value !== undefined && value.length > 0) && (value[value.length - 1].blobFile instanceof File)) ? value : undefined))
+					.required("Death Certificate is required"),
 				otherwise: (schema) => schema.notRequired(),
 			}),
 	})
 	.required();
 
-	export const scholarshipFormInitialValues = {
-		name: '',
-		father_name: '',
-		mother_name: '',
-		parent_phone: 0,
-		address: '',
-		gender: '',
-		is_scst: '',
-		cast_no: '',
-		cast_certificate: undefined,
-		category: '',
-		ins_pin: '',
-		ins_district_id: 0,
-		ins_district:	{ value: 0, label: ''	},
-		ins_taluq_id: 0,
-		ins_taluq:	{ value: 0, label: ''	},
-		school_id: 0,
-		school:	{ value: 0, label: ''	},
-		graduation_id: 0,
-		graduation: { value: 0, label: ''	},
-		course_id: undefined,
-		course: { value: undefined, label: undefined	},
-		class_id: undefined,
-		class: { value: undefined, label: undefined	},
-		prv_class: '',
-		prv_marks: 0,
-		marks_card_type: '',
-		prv_markcard: undefined,
-		prv_markcard2: undefined,
-		type: '',
-		bank_name: '',
-		branch: '',
-		ifsc: '',
-		acc_no: '',
-		holder: '',
-		passbook: undefined,
-		who_working: '',
-		parent_guardian_name: '',
-		relationship: '',
-		msalary: 0,
-		pincode: '',
-		district_id: 0,
-		district:	{ value: 0, label: '' },
-		taluq_id: 0,
-		taluq:	{ value: 0, label: '' },
-		company_id: 0,
-		company:	{ value: 0, label: '' },
-		salaryslip: undefined,
-		adharcard_no: 0,
-		adharcard_file: undefined,
-		f_adhar: undefined,
-		f_adharfile: undefined,
-		m_adhar: undefined,
-		m_adharfile: undefined,
-		not_applicable: undefined,
-		deathcertificate: undefined,
-	};
+export const scholarshipFormInitialValues = {
+	name: '',
+	father_name: '',
+	mother_name: '',
+	parent_phone: 0,
+	address: '',
+	gender: '',
+	is_scst: '',
+	cast_no: '',
+	cast_certificate: undefined,
+	category: '',
+	sc_category: undefined,
+	ins_pin: '',
+	ins_district_id: 0,
+	ins_district: { value: 0, label: '' },
+	ins_taluq_id: 0,
+	ins_taluq: { value: 0, label: '' },
+	school_id: 0,
+	school: { value: 0, label: '' },
+	graduation_id: 0,
+	graduation: { value: 0, label: '' },
+	course_id: undefined,
+	course: { value: undefined, label: undefined },
+	class_id: undefined,
+	class: { value: undefined, label: undefined },
+	prv_class: '',
+	prv_marks: 0,
+	marks_card_type: '',
+	prv_markcard: undefined,
+	prv_markcard2: undefined,
+	type: '',
+	bank_name: '',
+	branch: '',
+	ifsc: '',
+	acc_no: '',
+	holder: '',
+	passbook: undefined,
+	who_working: '',
+	parent_guardian_name: '',
+	relationship: '',
+	msalary: 0,
+	pincode: '',
+	district_id: 0,
+	district: { value: 0, label: '' },
+	taluq_id: 0,
+	taluq: { value: 0, label: '' },
+	company_id: 0,
+	company: { value: 0, label: '' },
+	salaryslip: undefined,
+	adharcard_no: 0,
+	adharcard_file: undefined,
+	f_adhar: undefined,
+	f_adharfile: undefined,
+	m_adhar: undefined,
+	m_adharfile: undefined,
+	not_applicable: undefined,
+	deathcertificate: undefined,
+};
 
-	export const scholarshipResubmitFormSchema: yup.ObjectSchema<ScholarshipFormSchemaType> = yup
+export const scholarshipResubmitFormSchema: yup.ObjectSchema<ScholarshipFormSchemaType> = yup
 	.object().shape({
 		name: yup.string().typeError("Name must contain characters only").max(250).required("Name is required"),
 		father_name: yup.string().typeError("Father\'s Name must contain characters only").max(250).required("Father\'s Name is required"),
@@ -474,89 +481,94 @@ export const scholarshipFormSchema: yup.ObjectSchema<ScholarshipFormSchemaType> 
 		}),
 		cast_certificate: yup.mixed<FileType[]>().optional(),
 		category: yup.string().typeError("Cast Category must contain characters only").required("Cast Category is required"),
+		sc_category: yup.string().typeError("SC Category must contain characters only").max(250).when("category", {
+			is: (value: string) => value === "sc",
+			then: (schema) => schema.required("SC Category is required"),
+			otherwise: (schema) => schema.notRequired(),
+		}),
 		ins_pin: yup.string().typeError("Pincode must contain characters only").required("Pincode is required"),
 		ins_district_id: yup.number().typeError("District must contain numbers only").required("District is required").test("notZero", "District is required", (value) => !(value === 0)),
 		ins_district: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("District must contain numbers only")
-												.required("District is required")
-												.test("notZero", "District is required", (value) => !(value === 0)),
-										label: yup
-												.string()
-												.typeError("District must contain characters only")
-												.required("District is required"),
-								})
-								.required("District is required"),
+			.object({
+				value: yup
+					.number()
+					.typeError("District must contain numbers only")
+					.required("District is required")
+					.test("notZero", "District is required", (value) => !(value === 0)),
+				label: yup
+					.string()
+					.typeError("District must contain characters only")
+					.required("District is required"),
+			})
+			.required("District is required"),
 		ins_taluq_id: yup.number().typeError("Taluq must contain numbers only").required("Taluq is required").test("notZero", "Taluq is required", (value) => !(value === 0)),
 		ins_taluq: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("Taluq must contain numbers only")
-												.required("Taluq is required")
-												.test("notZero", "Taluq is required", (value) => !(value === 0)),
-										label: yup
-												.string()
-												.typeError("Taluq must contain characters only")
-												.required("Taluq is required"),
-								})
-								.required("Taluq is required"),
+			.object({
+				value: yup
+					.number()
+					.typeError("Taluq must contain numbers only")
+					.required("Taluq is required")
+					.test("notZero", "Taluq is required", (value) => !(value === 0)),
+				label: yup
+					.string()
+					.typeError("Taluq must contain characters only")
+					.required("Taluq is required"),
+			})
+			.required("Taluq is required"),
 		school_id: yup.number().typeError("Present institution must contain numbers only").required("Present institution is required").test("notZero", "Present institution is required", (value) => !(value === 0)),
 		school: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("Present institution must contain numbers only")
-												.required("Present institution is required")
-												.test("notZero", "Present institution is required", (value) => !(value === 0)),
-										label: yup
-												.string()
-												.typeError("Present institution must contain characters only")
-												.required("Present institution is required"),
-								})
-								.required("Present institution is required"),
+			.object({
+				value: yup
+					.number()
+					.typeError("Present institution must contain numbers only")
+					.required("Present institution is required")
+					.test("notZero", "Present institution is required", (value) => !(value === 0)),
+				label: yup
+					.string()
+					.typeError("Present institution must contain characters only")
+					.required("Present institution is required"),
+			})
+			.required("Present institution is required"),
 		graduation_id: yup.number().typeError("Graduation must contain numbers only").required("Graduation is required").test("notZero", "Graduation is required", (value) => !(value === 0)),
 		graduation: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("Graduation must contain numbers only")
-												.required("Graduation is required")
-												.test("notZero", "Graduation is required", (value) => !(value === 0)),
-										label: yup
-												.string()
-												.typeError("Graduation must contain characters only")
-												.required("Graduation is required"),
-								})
-								.required("Graduation is required"),
+			.object({
+				value: yup
+					.number()
+					.typeError("Graduation must contain numbers only")
+					.required("Graduation is required")
+					.test("notZero", "Graduation is required", (value) => !(value === 0)),
+				label: yup
+					.string()
+					.typeError("Graduation must contain characters only")
+					.required("Graduation is required"),
+			})
+			.required("Graduation is required"),
 		course_id: yup.number().typeError("Course must contain numbers only").optional(),
 		course: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("Course must contain numbers only")
-												.optional(),
-										label: yup
-												.string()
-												.typeError("Course must contain characters only")
-												.optional(),
-								})
-								.optional(),
+			.object({
+				value: yup
+					.number()
+					.typeError("Course must contain numbers only")
+					.optional(),
+				label: yup
+					.string()
+					.typeError("Course must contain characters only")
+					.optional(),
+			})
+			.optional(),
 		class_id: yup.number().typeError("Class must contain numbers only").optional(),
 		class: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("Class must contain numbers only")
-												.optional(),
-										label: yup
-												.string()
-												.typeError("Class must contain characters only")
-												.optional(),
-								})
-								.optional(),
+			.object({
+				value: yup
+					.number()
+					.typeError("Class must contain numbers only")
+					.optional(),
+				label: yup
+					.string()
+					.typeError("Class must contain characters only")
+					.optional(),
+			})
+			.optional(),
 		prv_class: yup.string().typeError("Previous Class must contain characters only").max(250).required("Previous Class is required"),
 		prv_marks: yup.number().typeError("Previous Marks must contain numbers only").positive().when("is_scst", {
 			is: "1",
@@ -580,46 +592,46 @@ export const scholarshipFormSchema: yup.ObjectSchema<ScholarshipFormSchemaType> 
 		pincode: yup.string().typeError("Pincode must contain characters only").required("Pincode is required"),
 		district_id: yup.number().typeError("District must contain numbers only").required("District is required").test("notZero", "District is required", (value) => !(value === 0)),
 		district: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("District must contain numbers only")
-												.required("District is required")
-												.test("notZero", "District is required", (value) => !(value === 0)),
-										label: yup
-												.string()
-												.typeError("District must contain characters only")
-												.required("District is required"),
-								})
-								.required("District is required"),
+			.object({
+				value: yup
+					.number()
+					.typeError("District must contain numbers only")
+					.required("District is required")
+					.test("notZero", "District is required", (value) => !(value === 0)),
+				label: yup
+					.string()
+					.typeError("District must contain characters only")
+					.required("District is required"),
+			})
+			.required("District is required"),
 		taluq_id: yup.number().typeError("Taluq must contain numbers only").required("Taluq is required").test("notZero", "Taluq is required", (value) => !(value === 0)),
 		taluq: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("Taluq must contain numbers only")
-												.required("Taluq is required")
-												.test("notZero", "Taluq is required", (value) => !(value === 0)),
-										label: yup
-												.string()
-												.typeError("Taluq must contain characters only")
-												.required("Taluq is required"),
-								})
-								.required("Taluq is required"),
+			.object({
+				value: yup
+					.number()
+					.typeError("Taluq must contain numbers only")
+					.required("Taluq is required")
+					.test("notZero", "Taluq is required", (value) => !(value === 0)),
+				label: yup
+					.string()
+					.typeError("Taluq must contain characters only")
+					.required("Taluq is required"),
+			})
+			.required("Taluq is required"),
 		company_id: yup.number().typeError("Parent Industry name must contain numbers only").required("Parent Industry name is required").test("notZero", "Parent Industry name is required", (value) => !(value === 0)),
 		company: yup
-								.object({
-										value: yup
-												.number()
-												.typeError("Parent Industry must contain numbers only")
-												.required("Parent Industry is required")
-												.test("notZero", "Parent Industry is required", (value) => !(value === 0)),
-										label: yup
-												.string()
-												.typeError("Parent Industry must contain characters only")
-												.required("Parent Industry is required"),
-								})
-								.required("Parent Industry is required"),
+			.object({
+				value: yup
+					.number()
+					.typeError("Parent Industry must contain numbers only")
+					.required("Parent Industry is required")
+					.test("notZero", "Parent Industry is required", (value) => !(value === 0)),
+				label: yup
+					.string()
+					.typeError("Parent Industry must contain characters only")
+					.required("Parent Industry is required"),
+			})
+			.required("Parent Industry is required"),
 		salaryslip: yup.mixed<FileType[]>().optional(),
 		not_applicable: yup.string().typeError("Not Applicable must contain characters only").optional(),
 		adharcard_no: yup.number().typeError("Aadhar Card Number must contain numbers only").required("Aadhar Card Number is required"),
