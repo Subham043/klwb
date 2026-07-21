@@ -9,6 +9,7 @@ use App\Modules\IndustryManagement\Payment\Enums\PaymentStatus;
 use App\Modules\IndustryManagement\Payment\Models\Payment;
 use App\Modules\Students\Scholarship\Enums\ApplicationState;
 use App\Modules\Students\Scholarship\Enums\ApplicationStatus;
+use App\Modules\Students\Scholarship\Enums\Category;
 use App\Modules\Students\Scholarship\Enums\NotApplicable;
 use App\Modules\Students\Scholarship\Models\Application;
 use App\Modules\Students\Scholarship\Models\ApplicationAccount;
@@ -71,6 +72,9 @@ class ScholarshipService
 		];
 		if ($request->is_scst) {
 			$basic_detail['cast_no'] = $request->cast_no;
+			if($request->category == Category::SC->value){
+				$basic_detail['sc_category'] = $request->sc_category;
+			}
 			if ($request->hasFile('cast_certificate')) {
 				$basic_detail['cast_certificate'] = (new FileService)->save_file('cast_certificate', (new ApplicationBasicDetail)->cast_certificate_path);
 			}
@@ -223,6 +227,9 @@ class ScholarshipService
 		];
 		if ($request->is_scst) {
 			$basic_detail['cast_no'] = $request->cast_no;
+			if($request->category == Category::SC->value){
+				$basic_detail['sc_category'] = $request->sc_category;
+			}
 			if ($request->hasFile('cast_certificate')) {
 				$basic_detail['cast_certificate'] = (new FileService)->save_file('cast_certificate', (new ApplicationBasicDetail)->cast_certificate_path);
 			}

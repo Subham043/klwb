@@ -22,6 +22,7 @@ class ApplicationBasicDetailCollection extends JsonResource
             'parent_phone' => $this->parent_phone,
             'is_scst' => $this->is_scst,
             'category' => $this->category,
+            'sc_category' => $this->sc_category,
             'cast_no' => $this->cast_no,
             'gender' => $this->gender,
             'adharcard_no' => $this->adharcard_no,

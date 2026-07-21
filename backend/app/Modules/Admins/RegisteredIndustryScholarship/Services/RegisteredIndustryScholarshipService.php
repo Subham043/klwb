@@ -77,6 +77,7 @@ class RegisteredIndustryScholarshipService
                     'Phone' => $data->basic_detail->parent_phone,
                     'Gender' => $data->basic_detail->gender,
                     'Category' => $data->basic_detail->category,
+                    'SC Category' => $data->basic_detail->sc_category,
                     'Cast No.' => $data->basic_detail->cast_no,
                     'Adhar Card Number' => $data->basic_detail->adharcard_no,
                     'Father\'s Adhar Card Number' => $data->basic_detail->f_adhar,
@@ -144,6 +145,7 @@ class CommonFilter implements Filter
                 ->orWhere('address', 'LIKE', '%' . $value . '%')
                 ->orWhere('parent_phone', 'LIKE', '%' . $value . '%')
                 ->orWhere('category', 'LIKE', '%' . $value . '%')
+                ->orWhere('sc_category', 'LIKE', '%' . $value . '%')
                 ->orWhere('cast_no', 'LIKE', '%' . $value . '%')
                 ->orWhere('adharcard_no', 'LIKE', '%' . $value . '%')
                 ->orWhere('gender', 'LIKE', '%' . $value . '%')

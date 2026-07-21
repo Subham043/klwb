@@ -27,6 +27,7 @@ class ApplicationBasicDetail extends Model
 		'parent_phone',
 		'is_scst',
 		'category',
+		'sc_category',
 		'cast_certificate',
 		'cast_no',
 		'adharcard_no',

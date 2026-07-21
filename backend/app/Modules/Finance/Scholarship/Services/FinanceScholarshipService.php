@@ -246,6 +246,7 @@ class CommonFilter implements Filter
 						->orWhere('address', 'LIKE', '%' . $value . '%')
 						->orWhere('parent_phone', 'LIKE', '%' . $value . '%')
 						->orWhere('category', 'LIKE', '%' . $value . '%')
+						->orWhere('sc_category', 'LIKE', '%' . $value . '%')
 						->orWhere('cast_no', 'LIKE', '%' . $value . '%')
 						->orWhere('adharcard_no', 'LIKE', '%' . $value . '%')
 						->orWhere('gender', 'LIKE', '%' . $value . '%')

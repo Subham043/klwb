@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('parent_phone', 250)->nullable();
             $table->boolean('is_scst')->default(1);
             $table->string('category', 250)->nullable();
+            $table->string('sc_category', 250)->nullable();
             $table->text('cast_certificate')->nullable();
             $table->string('cast_no', 250)->nullable();
             $table->string('adharcard_no', 250)->nullable();
@@ -44,3 +45,5 @@ return new class extends Migration
         Schema::dropIfExists('application_basic_details');
     }
 };
+
+// ALTER TABLE `application_basic_details` ADD `sc_category` VARCHAR(250) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL AFTER `category`;

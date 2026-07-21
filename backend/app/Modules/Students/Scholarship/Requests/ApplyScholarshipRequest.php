@@ -15,6 +15,7 @@ use App\Modules\CourseManagement\Classes\Models\Classes;
 use App\Modules\CourseManagement\Courses\Models\Course;
 use App\Modules\Admins\Industries\Models\Industry;
 use App\Modules\Admins\Institutes\Models\Institute;
+use App\Modules\Students\Scholarship\Enums\SCSubCaste;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rules\Enum;
 use Illuminate\Validation\Rule;
@@ -85,6 +86,7 @@ class ApplyScholarshipRequest extends InputRequest
             'cast_no' => ['nullable', Rule::requiredIf($this->is_scst==true), Rule::prohibitedIf($this->is_scst==false), 'string', 'max:250'],
             'cast_certificate' => ['nullable', Rule::requiredIf($this->is_scst==true), Rule::prohibitedIf($this->is_scst==false), 'file', 'extensions:pdf', 'min:1', 'max:515'],
             'category' => ['required', new Enum(Category::class)],
+            'sc_category' => ['nullable', Rule::requiredIf($this->is_scst==true && $this->category == Category::SC->value), Rule::prohibitedIf($this->is_scst==false || $this->category != Category::SC->value), new Enum(SCSubCaste::class)],
             
             'adharcard_no' => ['required','numeric', 'digits:12', 'different:f_adhar', 'different:m_adhar', function ($attribute, $value, $fail) use($application_date) {
                 $count = ApplicationBasicDetail::with('application')->where('adharcard_no', $value)->whereHas('application', function($qry) use($application_date){
