@@ -64,7 +64,8 @@ const notificationContent = {
       </div>
       <div className={classes.notificationItem}>
         <p>
-          Publications -{" "}
+          Invitation for Expression of Interest (EOI) to procure the services of
+          qualified individual external IT experts{" "}
           <a href="/publication.pdf" download={true}>
             CLICK HERE
           </a>{" "}
@@ -134,7 +135,8 @@ const notificationContent = {
       </div>
       <div className={classes.notificationItem}>
         <p>
-          ಪ್ರಕಟಣೆ -{" "}
+          ಅರ್ಹ ವೈಯಕ್ತಿಕ ಬಾಹ್ಯ ಐಟಿ (IT) ತಜ್ಞರ ಸೇವೆಗಳನ್ನು ಪಡೆಯಲು ಆಸಕ್ತಿ
+          ವ್ಯಕ್ತಪಡಿಸುವ ಆಹ್ವಾನ (EOI){" "}
           <a href="/publication.pdf" download={true}>
             ಕ್ಲಿಕ್ ಮಾಡಿ
           </a>
