@@ -63,6 +63,15 @@ const notificationContent = {
         <div className={classes.marqueeNotificationDivider}></div>
       </div>
       <div className={classes.notificationItem}>
+        <p>
+          Publications -{" "}
+          <a href="/publication.pdf" download={true}>
+            CLICK HERE
+          </a>{" "}
+        </p>
+        <div className={classes.marqueeNotificationDivider}></div>
+      </div>
+      <div className={classes.notificationItem}>
         <p>Notification issued to Public for guidelines to Apply Online</p>
         <div className={classes.marqueeNotificationDivider}></div>
       </div>
@@ -118,6 +127,15 @@ const notificationContent = {
         <p>
           ಕರ್ನಾಟಕ ವಿಶೇಷ ರಾಜ್ಯಪತ್ರದಲ್ಲಿ ವಂತಿಕೆ ಹೆಚ್ಚಿಸಿದ ಕುರಿತು{" "}
           <a href="/noti2.pdf" download={true}>
+            ಕ್ಲಿಕ್ ಮಾಡಿ
+          </a>
+        </p>
+        <div className={classes.marqueeNotificationDivider}></div>
+      </div>
+      <div className={classes.notificationItem}>
+        <p>
+          ಪ್ರಕಟಣೆ -{" "}
+          <a href="/publication.pdf" download={true}>
             ಕ್ಲಿಕ್ ಮಾಡಿ
           </a>
         </p>
