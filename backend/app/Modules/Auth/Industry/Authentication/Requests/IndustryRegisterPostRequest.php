@@ -31,7 +31,8 @@ class IndustryRegisterPostRequest extends InputRequest
     {
         return [
             'name' => ['required', 'string'],
-            'email' => ['required','email:rfc,dns','unique:industry_auths'],
+            // 'email' => ['required','email:rfc,dns','unique:industry_auths'],
+            'email' => ['required','email','unique:industry_auths'],
             'phone' => ['required','numeric', 'digits:10', 'unique:industry_auths'],
             'password' => ['required',
                 'string',

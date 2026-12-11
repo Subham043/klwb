@@ -17,7 +17,8 @@ class RequestIndustryRequest extends InputRequest
     {
         return [
             'company' => 'required|string|max:500',
-            'email' => 'required|email:rfc,dns',
+            // 'email' => 'required|email:rfc,dns',
+            'email' => 'required|email',
             'mobile' => 'required|numeric|digits:10,phone',
             'address' => 'required|string|max:500',
             'register_doc' => 'required|file|extensions:jpg,jpeg,png|min:1|max:515',
